@@ -1,0 +1,81 @@
+﻿
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - TaskFlow</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+</head>
+
+<body>
+
+    <header class="main-header">
+
+        <nav class="navbar-custom">
+
+            <a asp-controller="Tasks"
+               asp-action="Index"
+               class="brand">
+
+                <span class="brand-icon">✓</span>
+
+                TaskFlow
+
+            </a>
+
+            <div class="nav-links">
+
+                <a asp-controller="Tasks"
+                   asp-action="Index">
+                    My Tasks
+                </a>
+
+                <a asp-controller="Tasks"
+                   asp-action="Create">
+                    New Task
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <main class="main-content">
+
+        @RenderBody()
+
+    </main>
+
+    <footer class="main-footer">
+
+        <p>
+            &copy; @DateTime.Now.Year TaskFlow.
+            Make every task count.
+        </p>
+
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

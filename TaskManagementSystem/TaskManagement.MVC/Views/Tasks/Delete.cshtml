@@ -1,0 +1,55 @@
+﻿@model TaskManagement.MVC.Models.TaskViewModel
+
+@{
+    ViewData["Title"] = "Delete Task";
+}
+
+<div class="form-page">
+
+    <a asp-action="Index" class="back-link">
+        ← Back to tasks
+    </a>
+
+    <div class="form-card">
+
+        <span class="eyebrow text-danger">
+            DELETE TASK
+        </span>
+
+        <h1>Delete this task?</h1>
+
+        <p class="muted-text">
+            This action cannot be undone.
+        </p>
+
+        <div class="delete-preview">
+
+            <h3>@Model.Title</h3>
+
+            <p>@Model.Description</p>
+
+        </div>
+
+        <form asp-action="Delete"
+              asp-route-id="@Model.Id"
+              method="post">
+
+            <div class="form-actions">
+
+                <a asp-action="Index"
+                   class="btn-secondary-custom">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="btn-danger-custom">
+                    Delete Task
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

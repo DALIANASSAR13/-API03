@@ -1,0 +1,106 @@
+﻿@model TaskManagement.MVC.Models.TaskViewModel
+
+@{
+    ViewData["Title"] = "Edit Task";
+}
+
+<div class="form-page">
+
+    <a asp-action="Index" class="back-link">
+        ← Back to tasks
+    </a>
+
+    <div class="form-card">
+
+        <span class="eyebrow">UPDATE TASK</span>
+
+        <h1>Edit task</h1>
+
+        <p class="muted-text">
+            Update your task information.
+        </p>
+
+        <form asp-action="Edit"
+              asp-route-id="@Model.Id"
+              method="post">
+
+            <input type="hidden" asp-for="Id" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <div class="field-group">
+
+                <label asp-for="Title"></label>
+
+                <input asp-for="Title"
+                       class="form-control"
+                       maxlength="100" />
+
+                <span asp-validation-for="Title"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="field-group">
+
+                <label asp-for="Description"></label>
+
+                <textarea asp-for="Description"
+                          class="form-control"
+                          rows="4"
+                          maxlength="500"></textarea>
+
+                <span asp-validation-for="Description"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="field-group">
+
+                <label asp-for="DueDate"></label>
+
+                <input asp-for="DueDate"
+                       type="datetime-local"
+                       class="form-control" />
+
+                <span asp-validation-for="DueDate"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="form-check field-group">
+
+                <input asp-for="IsCompleted"
+                       class="form-check-input" />
+
+                <label asp-for="IsCompleted"
+                       class="form-check-label">
+                    Mark as completed
+                </label>
+
+            </div>
+
+            <div class="form-actions">
+
+                <a asp-action="Index"
+                   class="btn-secondary-custom">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="btn-primary-custom">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

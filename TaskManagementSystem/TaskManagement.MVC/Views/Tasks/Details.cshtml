@@ -1,0 +1,72 @@
+﻿@model TaskManagement.MVC.Models.TaskViewModel
+
+@{
+    ViewData["Title"] = "Task Details";
+}
+
+<div class="form-page">
+
+    <a asp-action="Index" class="back-link">
+        ← Back to tasks
+    </a>
+
+    <div class="form-card">
+
+        <span class="eyebrow">TASK DETAILS</span>
+
+        <h1>@Model.Title</h1>
+
+        <span class="status-pill @(Model.IsCompleted ? "completed" : "pending")">
+            @(Model.IsCompleted ? "Completed" : "Pending")
+        </span>
+
+        <div class="detail-item">
+
+            <h4>Description</h4>
+
+            <p>
+                @(string.IsNullOrWhiteSpace(Model.Description)
+                    ? "No description provided."
+                    : Model.Description)
+            </p>
+
+        </div>
+
+        <div class="detail-item">
+
+            <h4>Created At</h4>
+
+            <p>@Model.CreatedAt.ToString("dd MMM yyyy, hh:mm tt")</p>
+
+        </div>
+
+        <div class="detail-item">
+
+            <h4>Due Date</h4>
+
+            <p>
+                @(Model.DueDate?.ToString("dd MMM yyyy, hh:mm tt")
+                    ?? "No due date")
+            </p>
+
+        </div>
+
+        <div class="form-actions">
+
+            <a asp-action="Delete"
+               asp-route-id="@Model.Id"
+               class="btn-danger-custom">
+                Delete
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn-primary-custom">
+                Edit Task
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

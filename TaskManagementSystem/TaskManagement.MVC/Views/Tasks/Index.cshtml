@@ -1,0 +1,186 @@
+﻿@model List<TaskManagement.MVC.Models.TaskViewModel>
+
+@{
+    ViewData["Title"] = "My Tasks";
+
+    bool? status = ViewBag.IsCompleted;
+    bool sort = ViewBag.SortByDueDate ?? false;
+}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">YOUR WORKSPACE</span>
+        <h1>My tasks</h1>
+        <p>Organize your work, one task at a time.</p>
+    </div>
+
+    <a asp-action="Create" class="btn-primary-custom">
+        + New Task
+    </a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <span>Displayed tasks</span>
+        <h2>@Model.Count</h2>
+    </div>
+
+    <div class="stat-card">
+        <span>Pending</span>
+        <h2 class="pending-number">
+            @Model.Count(t => !t.IsCompleted)
+        </h2>
+    </div>
+
+    <div class="stat-card">
+        <span>Completed</span>
+        <h2 class="completed-number">
+            @Model.Count(t => t.IsCompleted)
+        </h2>
+    </div>
+</div>
+
+<div class="task-panel">
+
+    <div class="panel-heading">
+        <h2>Task list</h2>
+    </div>
+
+    <form method="get" asp-action="Index"
+          class="filter-bar">
+
+        <select name="isCompleted"
+                class="form-select">
+
+            <option value="" selected="@(status == null)">
+                All tasks
+            </option>
+
+            <option value="false" selected="@(status == false)">
+                Pending
+            </option>
+
+            <option value="true" selected="@(status == true)">
+                Completed
+            </option>
+
+        </select>
+
+        <select name="sortByDueDate"
+                class="form-select">
+
+            <option value="false" selected="@(!sort)">
+                Default order
+            </option>
+
+            <option value="true" selected="@sort">
+                Earliest due date
+            </option>
+
+        </select>
+
+        <button type="submit" class="btn-primary-custom">
+            Apply
+        </button>
+
+        <a asp-action="Index" class="btn-secondary-custom">
+            Reset
+        </a>
+
+    </form>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <h3>No tasks found</h3>
+            <p>Create a new task or change your filters.</p>
+
+            <a asp-action="Create" class="btn-primary-custom">
+                Create Task
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="task-list">
+
+            @foreach (var task in Model)
+            {
+                <div class="task-row">
+
+                    <form asp-action="ToggleComplete"
+                          asp-route-id="@task.Id"
+                          method="post">
+
+                        <button type="submit"
+                                class="completion-button @(task.IsCompleted ? "checked" : "")"
+                                aria-label="Toggle task completion">
+
+                            @(task.IsCompleted ? "✓" : "○")
+
+                        </button>
+
+                    </form>
+
+                    <div class="task-info">
+
+                        <h3 class="@(task.IsCompleted ? "completed-title" : "")">
+                            @task.Title
+                        </h3>
+
+                        <p>@task.Description</p>
+
+                        <span class="task-date">
+                            Due:
+                            @(task.DueDate?.ToString("dd MMM yyyy") ?? "No due date")
+                        </span>
+
+                    </div>
+
+                    <span class="status-pill @(task.IsCompleted ? "completed" : "pending")">
+
+                        @(task.IsCompleted ? "Completed" : "Pending")
+
+                    </span>
+
+                    <div class="task-actions">
+
+                        <a asp-action="Details"
+                           asp-route-id="@task.Id">
+                            View
+                        </a>
+
+                        <a asp-action="Edit"
+                           asp-route-id="@task.Id">
+                            Edit
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@task.Id"
+                           class="delete-link">
+                            Delete
+                        </a>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>
